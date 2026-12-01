@@ -121,11 +121,13 @@ export default function Settings() {
         <p className="mt-2 text-xs text-muted">Os avisos aparecem no sino da barra superior. Envio por e-mail ou push ainda não existe.</p><Note k="notif" />
       </Section>
 
-      <Section title="Instalar no celular">
-        {pwa.installed ? <p className="text-sm text-muted">O app já está instalado neste aparelho.</p>
-          : pwa.available ? <button className="btn-primary" onClick={pwa.prompt}>Instalar Project Mind</button>
-          : <p className="text-sm text-muted">No iPhone (Safari): toque em Compartilhar e depois em “Adicionar à Tela de Início”. No Android (Chrome): menu ⋮ e “Instalar app”.</p>}
-      </Section>
+      {(pwa.installed || pwa.available) && (
+        <Section title="Instalar no celular">
+          {pwa.installed
+            ? <p className="text-sm text-muted">O app já está instalado neste aparelho.</p>
+            : <button className="btn-primary" onClick={pwa.prompt}>Instalar Project Mind</button>}
+        </Section>
+      )}
 
       <Section title="Suporte">
         {WA || MAIL ? (
